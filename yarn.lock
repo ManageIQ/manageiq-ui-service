@@ -6896,7 +6896,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:~14.0.4":
+"glob@npm:~14.0.7":
   version: 14.0.7
   resolution: "glob@npm:14.0.7"
   dependencies:
@@ -8401,7 +8401,7 @@ __metadata:
     eslint-plugin-import: "npm:~2.32.0"
     eslint-webpack-plugin: "npm:~6.0.0"
     font-awesome: "npm:~4.7.0"
-    glob: "npm:~14.0.4"
+    glob: "npm:~14.0.7"
     html-webpack-plugin: "npm:^5.6.7"
     jquery: "npm:~3.7.0"
     jquery-ui-bundle: "npm:~1.12.1-migrate"
