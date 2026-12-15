@@ -13,6 +13,9 @@ const PLUGIN_NAME = 'HtmlTemplatePlugin'
 //   filename  output file name, relative to the output path (default: index.html)
 //   chunks    names of the entry chunks whose js and css files are injected
 //   base      value substituted for %BASE_HREF% in the template
+//
+// Only the files of the named entry chunks are injected, which is all this project needs
+// since it does not use splitChunks or runtimeChunk. Shared split chunks would not be added.
 class HtmlTemplatePlugin {
   constructor (options = {}) {
     this.options = { filename: 'index.html', chunks: [], ...options }
@@ -41,9 +44,16 @@ class HtmlTemplatePlugin {
           const styles = files.filter((file) => /\.css$/.test(file))
             .map((file) => `<link href="${prefix}${file}" rel="stylesheet">`)
 
-          const html = fs.readFileSync(templatePath, 'utf8')
-            .replace(/%BASE_HREF%/g, base || '')
-            .replace('</head>', `${[...scripts, ...styles].join('')}</head>`)
+          const template = fs.readFileSync(templatePath, 'utf8')
+          if (!template.includes('</head>')) {
+            throw new Error(`${PLUGIN_NAME}: ${templatePath} has no </head> to inject assets before`)
+          }
+
+          // Replacer functions keep `$` sequences in the values from being treated as patterns
+          const tags = [...scripts, ...styles].join('')
+          const html = template
+            .replace(/%BASE_HREF%/g, () => base || '')
+            .replace('</head>', () => `${tags}</head>`)
 
           compilation.emitAsset(filename, new webpack.sources.RawSource(html))
         }
