@@ -58,6 +58,7 @@ function stringCompare (a, b) {
 class Extractor {
   constructor () {
     this.items = new Map()
+    this.parseErrors = []
   }
 
   addString (file, string, plural, context) {
@@ -99,7 +100,7 @@ class Extractor {
         plugins: ['jsx', 'decorators-legacy', 'classProperties']
       })
     } catch (err) {
-      console.warn(`Error parsing ${file}`)
+      this.parseErrors.push(file)
       return
     }
 
@@ -238,8 +239,20 @@ function run () {
   })
 
   console.log(`Finished parsing ${FILES}, read ${files.length} files.`)
+
+  // A file that cannot be parsed would silently drop its strings from the catalog
+  if (extractor.parseErrors.length) {
+    extractor.parseErrors.forEach((file) => console.error(`Error parsing ${file}`))
+    process.exitCode = 1
+    return
+  }
+
   fs.writeFileSync(path.join(root, DEST), extractor.toString())
   console.log(`All files processed, stored in a file ${DEST}`)
 }
 
-run()
+module.exports = { Extractor }
+
+if (require.main === module) {
+  run()
+}

@@ -102,4 +102,8 @@ function run () {
   console.log(`All files processed, stored in a file ${DEST}`)
 }
 
-run()
+module.exports = { convertPo }
+
+if (require.main === module) {
+  run()
+}
