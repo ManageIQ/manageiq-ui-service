@@ -2920,10 +2920,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"angular-animate@npm:@brickhouse-tech/angular-lts@^1.10.4, angular-cookies@npm:@brickhouse-tech/angular-lts@^1.10.4, angular-messages@npm:@brickhouse-tech/angular-lts@^1.10.4, angular-resource@npm:@brickhouse-tech/angular-lts@^1.10.4, angular-sanitize@npm:@brickhouse-tech/angular-lts@^1.10.4, angular@npm:@brickhouse-tech/angular-lts@^1.10.4":
-  version: 1.10.4
-  resolution: "@brickhouse-tech/angular-lts@npm:1.10.4"
-  checksum: 10/0f4501fda2d0b169c5f1075d91b633327c4276d77c77d9c411e419c735d6625ac09f520aa02950e05c2184f34f8950292a220ad6c6bff6fca7e2cf798b4f8341
+"angular-animate@npm:@brickhouse-tech/angular-lts@^1.10.16, angular-cookies@npm:@brickhouse-tech/angular-lts@^1.10.16, angular-messages@npm:@brickhouse-tech/angular-lts@^1.10.16, angular-resource@npm:@brickhouse-tech/angular-lts@^1.10.16, angular-sanitize@npm:@brickhouse-tech/angular-lts@^1.10.16, angular@npm:@brickhouse-tech/angular-lts@^1.10.16":
+  version: 1.10.16
+  resolution: "@brickhouse-tech/angular-lts@npm:1.10.16"
+  checksum: 10/14ab8b88cf042c97cefc374d8191c81b688b0cf6fcda659c4ee23e9bc7ed5a911ce283176d815ed200abf8d9b9eeec02c430c4395684e9f374c8470a8b3d6e2b
   languageName: node
   linkType: hard
 
@@ -8206,18 +8206,18 @@ __metadata:
     "@pf3/select": "npm:~1.12.6"
     "@rails/actioncable": "npm:^8.0.0"
     "@uirouter/angularjs": "npm:~1.0.28"
-    angular: "npm:@brickhouse-tech/angular-lts@^1.10.4"
-    angular-animate: "npm:@brickhouse-tech/angular-lts@^1.10.4"
+    angular: "npm:@brickhouse-tech/angular-lts@^1.10.16"
+    angular-animate: "npm:@brickhouse-tech/angular-lts@^1.10.16"
     angular-bootstrap-switch: "npm:~0.5.2"
-    angular-cookies: "npm:@brickhouse-tech/angular-lts@^1.10.4"
+    angular-cookies: "npm:@brickhouse-tech/angular-lts@^1.10.16"
     angular-drag-and-drop-lists: "npm:~2.1.0"
     angular-dragdrop: "npm:~1.0.13"
     angular-gettext: "npm:~2.4.1"
     angular-gettext-cli: "npm:~1.2.0"
-    angular-messages: "npm:@brickhouse-tech/angular-lts@^1.10.4"
+    angular-messages: "npm:@brickhouse-tech/angular-lts@^1.10.16"
     angular-patternfly: "npm:~5.0.3"
-    angular-resource: "npm:@brickhouse-tech/angular-lts@^1.10.4"
-    angular-sanitize: "npm:@brickhouse-tech/angular-lts@^1.10.4"
+    angular-resource: "npm:@brickhouse-tech/angular-lts@^1.10.16"
+    angular-sanitize: "npm:@brickhouse-tech/angular-lts@^1.10.16"
     angular-ui-bootstrap: "npm:~2.5.6"
     angular-ui-sortable: "npm:~0.19.0"
     array-includes: "npm:~3.1.6"
