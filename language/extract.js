@@ -13,7 +13,8 @@
 //         translate-plural / translate-context (or data- prefixed) on the same element,
 //         <translate> elements, {{ 'str' | translate }} and 'str' | translate in attribute values.
 //
-// Not supported (not used in this project): translator comments, <script type="text/ng-template">,
+// TODO: Not currently supported (not used in this project, but support can be added in the
+// future if and when needed): translator comments, <script type="text/ng-template">,
 // gettextCatalog.getString/getPlural calls, JS plural markers.
 
 const fs = require('fs')
