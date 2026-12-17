@@ -3,7 +3,7 @@ const path = require('path')
 const webpack = require('webpack')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const HtmlTemplatePlugin = require('./html-template-plugin')
 const ESLintPlugin = require('eslint-webpack-plugin')
 
 // To download the noVNC viewer
@@ -194,13 +194,13 @@ module.exports = {
     }),
 
     // Generate index.html from template with script/link tags for bundles
-    new HtmlWebpackPlugin({
+    new HtmlTemplatePlugin({
       base: '/',
       template: '../client/index.ejs',
       chunks: ['app']
     }),
 
-    new HtmlWebpackPlugin({
+    new HtmlTemplatePlugin({
       filename: 'console/webmks.html',
       template: '../client/console/common.ejs',
       chunks: ['console_webmks']
