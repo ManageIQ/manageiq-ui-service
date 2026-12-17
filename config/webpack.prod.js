@@ -1,6 +1,6 @@
 const webpack = require('webpack')
 const { CleanWebpackPlugin } = require('clean-webpack-plugin')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const HtmlTemplatePlugin = require('./html-template-plugin')
 const { StatsWriterPlugin } = require('webpack-stats-plugin');
 
 const config = require('./webpack.dev.js');
@@ -14,8 +14,8 @@ config.mode = 'production';
 config.optimization.minimize = true;
 
 config.plugins = config.plugins.filter(plugin => {  
-  if (plugin instanceof HtmlWebpackPlugin) {
-    return plugin.userOptions?.filename === 'console/webmks.html';
+  if (plugin instanceof HtmlTemplatePlugin) {
+    return plugin.options.filename === 'console/webmks.html';
   }
   return true;
 });
@@ -31,7 +31,7 @@ config.plugins.push(
   }),
 
   // Replace index.html with correct base href for production use
-  new HtmlWebpackPlugin({
+  new HtmlTemplatePlugin({
     base: '/ui/service/',
     template: '../client/index.ejs',
     chunks: ['app']
