@@ -36,6 +36,7 @@ module.exports = {
   },
 
   devServer: {
+    hot: false,
     static: { directory: root },
     historyApiFallback: true,
     port: 3001,
